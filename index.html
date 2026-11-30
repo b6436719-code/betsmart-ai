@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BetSmart AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1220;
+  color: white;
+  padding: 18px;
+}
+header {
+  text-align: center;
+  padding: 22px 5px;
+}
+h1 { color: #42d6a4; }
+.card {
+  background: #172337;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+label { display: block; margin-top: 14px; }
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 7px;
+  border-radius: 8px;
+  border: 1px solid #40516a;
+  background: #0b1220;
+  color: white;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #42d6a4;
+  color: #071522;
+  font-size: 17px;
+  font-weight: bold;
+}
+#result { line-height: 1.7; }
+.small { color: #a9b8ca; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ BetSmart AI</h1>
+  <p>Your Personal Sports Analysis Assistant</p>
+  <p class="small">Basketball • Ice Hockey • Soccer</p>
+</header>
+
+<div class="card">
+  <h2>📊 Player Analysis</h2>
+
+  <label>Choose Sport</label>
+  <select id="sport">
+    <option>Basketball</option>
+    <option>Ice Hockey</option>
+    <option>Soccer</option>
+  </select>
+
+  <label>Player Name</label>
+  <input id="player" placeholder="Enter player name">
+
+  <label>Statistics</label>
+  <select id="stat">
+    <option>Points</option>
+    <option>Rebounds</option>
+    <option>Assists</option>
+    <option>Shots</option>
+    <option>Goals</option>
+    <option>Player Points</option>
+  </select>
+
+  <label>Over / Under Line</label>
+  <input id="line" type="number" step="0.5" placeholder="Example: 20.5">
+
+  <label>Last 10 Games Average</label>
+  <input id="average" type="number" step="0.1" placeholder="Enter average">
+
+  <button onclick="analyze()">Analyze Player</button>
+</div>
+
+<div class="card">
+  <h2>🤖 Analysis Results</h2>
+  <div id="result">Your analysis will appear here.</div>
+</div>
+
+<div class="card">
+  <h2>🎯 BetSmart AI Features</h2>
+  <p>✓ Last 10 games analysis</p>
+  <p>✓ Player performance ratings</p>
+  <p>✓ Basketball, hockey and soccer</p>
+  <p>✓ Strongest 5–7 selection suggestions</p>
+  <p>✓ Target odds: 5–10</p>
+  <p>✓ Risk analysis</p>
+</div>
+
+<p class="small">
+BetSmart AI provides statistical analysis, not guaranteed betting outcomes.
+</p>
+
+<script>
+function analyze() {
+  const player = document.getElementById("player").value;
+  const sport = document.getElementById("sport").value;
+  const stat = document.getElementById("stat").value;
+  const line = Number(document.getElementById("line").value);
+  const average = Number(document.getElementById("average").value);
+
+  if (!player || !line || !average) {
+    document.getElementById("result").innerText =
+      "Please enter the player, betting line and average.";
+    return;
+  }
+
+  const difference = average - line;
+  let suggestion = difference > 0 ? "Over" :
+                   difference < 0 ? "Under" : "No clear advantage";
+
+  document.getElementById("result").innerHTML =
+    "<b>Player:</b> " + player +
+    "<br><b>Sport:</b> " + sport +
+    "<br><b>Market:</b> " + stat +
+    "<br><b>Line:</b> " + line +
+    "<br><b>Average:</b> " + average +
+    "<br><b>Difference:</b> " + difference.toFixed(1) +
+    "<br><b>Initial statistical direction:</b> " + suggestion +
+    "<br><br>Further checks needed: minutes, injuries, opponent strength and recent form.";
+}
+</script>
+
+</body>
+</html>
